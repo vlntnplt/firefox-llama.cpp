@@ -95,6 +95,8 @@ option(LLAMA_ALL_WARNINGS_3RD_PARTY "llama: enable all compiler warnings in 3rd 
 # build
 option(LLAMA_FATAL_WARNINGS "llama: enable -Werror flag" OFF)
 
+option(FIREFOX_NO_EXCEPTION ON)
+
 # sanitizers
 option(LLAMA_SANITIZE_THREAD    "llama: enable thread sanitizer"    OFF)
 option(LLAMA_SANITIZE_ADDRESS   "llama: enable address sanitizer"   OFF)
@@ -171,6 +173,10 @@ llama_option_depr(WARNING     LLAMA_CURL)
 
 include("cmake/license.cmake")
 license_add_file("llama.cpp" "LICENSE")
+
+if (FIREFOX_NO_EXCEPTION)
+    add_compile_definitions(FIREFOX_NO_EXCEPTION)
+endif()
 
 #
 # 3rd-party
