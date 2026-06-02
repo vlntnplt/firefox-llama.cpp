@@ -1,0 +1,66 @@
+{
+    "version": 4,
+    "configurePresets": [
+        {
+            "name": "firefox-minimal",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build-fx",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "LLAMA_BUILD_TESTS": "OFF",
+                "LLAMA_BUILD_COMMON": "OFF",
+                "LLAMA_BUILD_TOOLS": "OFF",
+                "LLAMA_BUILD_SERVER": "OFF",
+                "LLAMA_BUILD_EXAMPLES": "OFF",
+                "LLAMA_BUILD_UI": "OFF",
+                "LLAMA_BUILD_APP": "OFF",
+                "GGML_USE_CPU": "ON",
+                "GGML_SHARED": "ON",
+                "LLAMA_SHARED": "ON",
+                "LLAMA_BUILD": "ON",
+                "GGML_BLAS": "OFF",
+                "GGML_METAL": "OFF",
+                "GGML_BUILD": "ON",
+                "GGML_BACKEND_SHARED": "ON",
+                "GGML_BACKEND_BUILD": "ON",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "firefox-testing",
+            "inherits": "firefox-minimal",
+            "binaryDir": "${sourceDir}/build-fx-testing",
+            "cacheVariables": {
+                "LLAMA_BUILD_TESTS": "ON",
+                "LLAMA_BUILD_COMMON": "ON",
+                "LLAMA_BUILD_TOOLS": "ON",
+                "LLAMA_BUILD_SERVER": "ON",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "firefox-asan",
+            "inherits": "firefox-testing",
+            "binaryDir": "${sourceDir}/build-fx-asan",
+            "cacheVariables": {
+                "GGML_SANITIZE_ADDRESS": "ON",
+                "LLAMA_SANITIZE_ADDRESS": "ON"
+            }
+        },
+        {
+            "name": "firefox-testing-darwin",
+            "inherits": "firefox-testing",
+            "cacheVariables": {
+                "GGML_USE_ACCELERATE": "ON"
+            }
+        },
+        {
+            "name": "firefox-testing-x86_64",
+            "inherits": "firefox-testing",
+            "cacheVariables": {
+                "CMAKE_CXX_FLAGS": "-mavx -mavx2 -mbmi2 -mf16c -mfma -msse4.2",
+                "CMAKE_C_FLAGS": "-mavx -mavx2 -mbmi2 -mf16c -mfma -msse4.2"
+            }
+        }
+    ]
+}
