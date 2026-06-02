@@ -1,0 +1,50 @@
+{
+    "version": 4,
+    "configurePresets": [
+        {
+            "name": "firefox-minimal",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build-fx",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "LLAMA_BUILD_TESTS": "OFF",
+                "LLAMA_BUILD_COMMON": "OFF",
+                "LLAMA_BUILD_TOOLS": "OFF",
+                "LLAMA_BUILD_SERVER": "OFF",
+                "LLAMA_BUILD_EXAMPLES": "OFF",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "firefox-minimal-testing",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build-fx-testing",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "LLAMA_BUILD_TESTS": "ON",
+                "LLAMA_BUILD_COMMON": "ON",
+                "LLAMA_BUILD_TOOLS": "ON",
+                "LLAMA_BUILD_SERVER": "OFF",
+                "LLAMA_BUILD_EXAMPLES": "OFF",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "firefox-minimal-asan",
+            "inherits": "firefox-minimal-testing",
+            "binaryDir": "${sourceDir}/build-fx-asan",
+            "cacheVariables": {
+                "GGML_SANITIZE_ADDRESS": "ON",
+                "LLAMA_SANITIZE_ADDRESS": "ON"
+            }
+        },
+        {
+            "name": "firefox-minimal-debug",
+            "inherits": "firefox-minimal",
+            "binaryDir": "${sourceDir}/build-fx-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        }
+    ]
+}
