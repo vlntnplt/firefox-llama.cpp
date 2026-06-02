@@ -25,6 +25,8 @@
 #include <sstream>
 #include <stdexcept>
 
+#include "moz-overrides.h"
+
 const char * llm_type_name(llm_type type) {
     switch (type) {
         case LLM_TYPE_14M:           return "14M";

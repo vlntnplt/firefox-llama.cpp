@@ -8,6 +8,8 @@
 #include <algorithm>
 #include <stdexcept>
 
+#include "moz-overrides.h"
+
 //
 // helpers
 //

@@ -12,6 +12,8 @@
 #include <map>
 #include <stdexcept>
 
+#include "moz-overrides.h"
+
 //
 // llama_kv_cache_unified
 //

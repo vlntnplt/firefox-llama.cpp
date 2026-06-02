@@ -69,6 +69,8 @@ option(LLAMA_ALL_WARNINGS_3RD_PARTY "llama: enable all compiler warnings in 3rd 
 # build
 option(LLAMA_FATAL_WARNINGS "llama: enable -Werror flag" OFF)
 
+option(FIREFOX_NO_EXCEPTION ON)
+
 # sanitizers
 option(LLAMA_SANITIZE_THREAD    "llama: enable thread sanitizer"    OFF)
 option(LLAMA_SANITIZE_ADDRESS   "llama: enable address sanitizer"   OFF)
@@ -151,6 +153,10 @@ if (NOT MSVC)
         add_compile_options(-fsanitize=undefined)
         link_libraries     (-fsanitize=undefined)
     endif()
+endif()
+
+if (FIREFOX_NO_EXCEPTION)
+    add_compile_definitions(FIREFOX_NO_EXCEPTION)
 endif()
 
 #

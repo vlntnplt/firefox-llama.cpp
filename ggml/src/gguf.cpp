@@ -15,6 +15,8 @@
 #include <string>
 #include <vector>
 
+#include "moz-overrides.h"
+
 template <typename T>
 struct type_to_gguf_type;
 

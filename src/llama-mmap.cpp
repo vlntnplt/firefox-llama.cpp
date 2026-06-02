@@ -39,6 +39,8 @@
 #include <TargetConditionals.h>
 #endif
 
+#include "moz-overrides.h"
+
 // TODO: consider moving to llama-impl.h if needed in more places
 #if defined(_WIN32)
 static std::string llama_format_win_err(DWORD err) {
