@@ -74,8 +74,8 @@
 #    pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
 
-namespace fs = std::filesystem;
-
+// namespace fs = std::filesystem;
+#if 0
 static std::string path_str(const fs::path & path) {
     std::string u8path;
     try {
@@ -91,7 +91,7 @@ static std::string path_str(const fs::path & path) {
     }
     return u8path;
 }
-
+#endif
 #if defined(__clang__)
 #    pragma clang diagnostic pop
 #elif defined(__GNUC__)
@@ -140,13 +140,13 @@ struct dl_handle_deleter {
         dlclose(handle);
     }
 };
-
+#if 0
 static void * dl_load_library(const fs::path & path) {
     dl_handle * handle = dlopen(path.string().c_str(), RTLD_NOW | RTLD_LOCAL);
 
     return handle;
 }
-
+#endif
 static void * dl_get_sym(dl_handle * handle, const char * name) {
     return dlsym(handle, name);
 }
@@ -228,7 +228,7 @@ struct ggml_backend_registry {
 #endif
         devices.push_back(device);
     }
-
+#if 0
     ggml_backend_reg_t load_backend(const fs::path & path, bool silent) {
         dl_handle_ptr handle { dl_load_library(path) };
         if (!handle) {
@@ -274,6 +274,7 @@ struct ggml_backend_registry {
 
         return reg;
     }
+#endif
 
     void unload_backend(ggml_backend_reg_t reg, bool silent) {
         auto it = std::find_if(backends.begin(), backends.end(),
@@ -401,7 +402,7 @@ ggml_backend_t ggml_backend_init_best(void) {
     }
     return ggml_backend_dev_init(dev, nullptr);
 }
-
+#if 0
 // Dynamic loading
 ggml_backend_reg_t ggml_backend_load(const char * path) {
     return get_reg().load_backend(path, false);
@@ -473,7 +474,8 @@ static fs::path get_executable_path() {
     return {};
 #endif
 }
-
+#endif
+#if 0
 static fs::path backend_filename_prefix() {
 #ifdef _WIN32
     return fs::u8path("ggml-");
@@ -489,8 +491,10 @@ static fs::path backend_filename_extension() {
     return fs::u8path(".so");
 #endif
 }
+#endif
 
 static ggml_backend_reg_t ggml_backend_load_best(const char * name, bool silent, const char * user_search_path) {
+    #if 0
     // enumerate all the files that match [lib]ggml-name-*.[so|dll] in the search paths
     const fs::path name_path = fs::u8path(name);
     const fs::path file_prefix = backend_filename_prefix().native() + name_path.native() + fs::u8path("-").native();
@@ -561,6 +565,8 @@ static ggml_backend_reg_t ggml_backend_load_best(const char * name, bool silent,
     }
 
     return get_reg().load_backend(best_path, silent);
+    #endif
+    return nullptr;
 }
 
 void ggml_backend_load_all() {
@@ -588,6 +594,6 @@ void ggml_backend_load_all_from_path(const char * dir_path) {
     // check the environment variable GGML_BACKEND_PATH to load an out-of-tree backend
     const char * backend_path = std::getenv("GGML_BACKEND_PATH");
     if (backend_path) {
-        ggml_backend_load(backend_path);
+       // ggml_backend_load(backend_path);
     }
 }
